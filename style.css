@@ -1,0 +1,81 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	position: relative;
+	min-height: 100vh;
+	background: oldlace;
+	padding: 1rem;
+	font-family: "SF Mono", "Monaco", "Consolas", monospace;
+}
+
+
+.page {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2rem;
+	max-width: 900px;
+	margin: 0 auto;
+	min-height: 100vh;
+}
+
+/* 서점 고정: 모양·스타일만 유지, 레이아웃에서 한 덩어리로 */
+.bookstore {
+	flex-shrink: 0;
+	display: flex;
+	justify-content: center;
+}
+
+.bookstore-art {
+	white-space: pre;
+	font-size: clamp(10px, 1.8vw, 14px);
+	line-height: 1.35;
+	letter-spacing: 0.02em;
+	color: olive;
+	text-shadow: 0 0 20px rgba(0,0,0,0.4);
+	overflow-x: auto;
+	width: fit-content;
+	margin: 0 auto;
+}
+
+/* 서점 외부 자유 영역: 이미지, 글, 뭐든 넣기 */
+.zone {
+	width: 100%;
+	min-height: 0;
+}
+.zone--above { 
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow: visible;
+}
+
+.zone--above img {
+	padding-top: 50px;
+	padding-bottom: 100px;
+	max-width: 50px;
+	height: auto;
+	display: block;
+	filter: brightness(0) invert(1) brightness(0.75);
+
+}
+.zone--below { }
+
+img {
+
+}
+
+a,
+a:visited { 
+	color: olive;
+}
+
+@media screen and (max-width: 704px) {
+	.bookstore-art {
+		font-size: 10px;
+	}
+}
